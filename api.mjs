@@ -1,4 +1,4 @@
-export const SITE = 'https://wowdb.wiki';
+export const SITE = 'https://azeroth.wiki';
 const API_ORIGIN = new URL(process.env.WOWDB_ORIGIN ?? SITE).origin;
 
 // The public item collections use 48 rows. WoW Forever publishes levels through 60.
@@ -36,7 +36,7 @@ async function json(path) {
 }
 
 // Accept links from either owned domain; return the current public origin.
-const SITES = [SITE, 'https://azeroth.wiki'];
+const SITES = [SITE, 'https://wowdb.wiki'];
 
 function address(path) {
   const given = new URL(path, SITE);

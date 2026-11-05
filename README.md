@@ -1,11 +1,11 @@
 # wowdb-mcp
 
-Read WoW Forever records from [Azeroth DB](https://wowdb.wiki) over MCP.
+Read WoW Forever records from [Azeroth DB](https://azeroth.wiki) over MCP.
 Search by a record's name, then read its values and open its exact page.
 
 ## Connect
 
-The server runs at `https://wowdb.wiki/api/mcp` over Streamable HTTP. It needs
+The server runs at `https://azeroth.wiki/api/mcp` over Streamable HTTP. It needs
 no API key and no install. For Claude Code, use this MCP configuration:
 
 ```json
@@ -13,13 +13,13 @@ no API key and no install. For Claude Code, use this MCP configuration:
   "mcpServers": {
     "wowdb": {
       "type": "http",
-      "url": "https://wowdb.wiki/api/mcp"
+      "url": "https://azeroth.wiki/api/mcp"
     }
   }
 }
 ```
 
-In Claude Code: `claude mcp add --transport http wowdb https://wowdb.wiki/api/mcp`.
+In Claude Code: `claude mcp add --transport http wowdb https://azeroth.wiki/api/mcp`.
 
 A client that only starts local stdio servers reaches the same endpoint through
 [mcp-remote](https://www.npmjs.com/package/mcp-remote):
@@ -29,7 +29,7 @@ A client that only starts local stdio servers reaches the same endpoint through
   "mcpServers": {
     "wowdb": {
       "command": "npx",
-      "args": ["-y", "mcp-remote", "https://wowdb.wiki/api/mcp"]
+      "args": ["-y", "mcp-remote", "https://azeroth.wiki/api/mcp"]
     }
   }
 }
@@ -124,7 +124,7 @@ the final result returns a tool error, rather than repeating the first page.
 
 `WOWDB_ORIGIN` is the single environment override for API requests, for
 example `http://localhost:3712`. It changes the request origin only.
-Returned page links and data links remain on `https://wowdb.wiki`.
+Returned page links and data links remain on `https://azeroth.wiki`.
 
 The package reads its own public API contracts. It does not import site
 source, store API payloads on disk or retain locale indexes between calls.
